@@ -5,6 +5,7 @@ import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { ShoppingCart, Star } from "lucide-react";
 import { CategoryBar, CategoryTab } from "./CategoryBar";
+import Link from "next/link";
 
 interface ProductListProps {
   products: Product[];
@@ -103,7 +104,7 @@ export const ProductList: React.FC<ProductListProps> = ({ products, onCartToggle
                   className="flex flex-col justify-between p-3 sm:p-4 bg-white border border-gray-100 rounded-2xl transition-all duration-350 hover:shadow-lg hover:border-gray-200 group relative"
                 >
                   {/* Product Info */}
-                  <div>
+                  <Link href={`/products/${prod.id}`} className="block cursor-pointer">
                     {/* Product Image Frame */}
                     <div className="relative h-40 sm:h-48 w-full bg-[#fafafa] rounded-xl overflow-hidden flex items-center justify-center p-2 mb-3">
                       {prod.onSale && (
@@ -129,7 +130,7 @@ export const ProductList: React.FC<ProductListProps> = ({ products, onCartToggle
                         </div>
                       )}
                     </div>
-                  </div>
+                  </Link>
 
                   {/* Price and Action */}
                   <div className="mt-3 pt-3 border-t border-gray-50 flex flex-col gap-2">

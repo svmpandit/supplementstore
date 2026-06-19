@@ -4,30 +4,18 @@ import React, { useState, useEffect } from "react";
 import { Header } from "@/components/common/Header";
 import { SidebarMenu } from "@/components/common/SidebarMenu";
 import { CartDrawer } from "@/components/common/CartDrawer";
-import { ImageCarousel } from "@/components/product/ImageCarousel";
-import { SaleSection } from "@/components/product/SaleSection";
-import { ProductList } from "@/components/product/ProductList";
-import { AboutSection } from "@/components/common/AboutSection";
-import { ContactSection } from "@/components/common/ContactSection";
 import { Footer } from "@/components/common/Footer";
-import { getAllProducts } from "@/lib/productService";
-import { Product } from "@/types/product";
+import { useCart } from "@/context/CartContext";
 import { ArrowUp } from "lucide-react";
 
-export default function Home() {
+export default function StoreLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [products, setProducts] = useState<Product[]>([]);
+  const { isCartOpen, setIsCartOpen } = useCart();
   const [showScrollTop, setShowScrollTop] = useState(false);
-
-  // Load products
-  useEffect(() => {
-    async function loadData() {
-      const allProds = await getAllProducts();
-      setProducts(allProds);
-    }
-    loadData();
-  }, []);
 
   // Monitor scroll for back-to-top button visibility
   useEffect(() => {
@@ -44,7 +32,6 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      
       {/* Header Navigation */}
       <Header 
         onMenuToggle={() => setIsMenuOpen(!isMenuOpen)} 
@@ -60,38 +47,21 @@ export default function Home() {
           setIsCartOpen(true);
         }}
       />
+      
       <CartDrawer 
         isOpen={isCartOpen} 
         onClose={() => setIsCartOpen(false)} 
       />
 
+      {/* Main Content Area */}
       <main className="flex-grow">
-        {/* Image Carousel */}
-        <ImageCarousel />
-
-        {/* Hot Flash Sale Section */}
-        <SaleSection 
-          products={products}
-          onCartToggle={() => setIsCartOpen(true)}
-        />
-
-        {/* Product Catalog Grid */}
-        <ProductList 
-          products={products} 
-          onCartToggle={() => setIsCartOpen(true)} 
-        />
-
-        {/* About & Quality Assurance */}
-        <AboutSection />
-
-        {/* Contact Us Form */}
-        <ContactSection />
+        {children}
       </main>
 
       {/* Footer Details */}
       <Footer />
 
-      {/* Floating Back-To-Top Button (Red circular, bottom-left per screenshots) */}
+      {/* Floating Back-To-Top Button (Red circular, bottom-left per designs) */}
       <button
         onClick={scrollToTop}
         className={`fixed bottom-6 left-6 z-30 h-12 w-12 rounded-full bg-white border-2 border-brand-red text-brand-red flex items-center justify-center shadow-lg hover:bg-brand-peach transition-all duration-350 transform active:scale-95 ${
@@ -101,7 +71,6 @@ export default function Home() {
       >
         <ArrowUp className="h-5 w-5 stroke-[3]" />
       </button>
-
     </div>
   );
 }

@@ -111,7 +111,7 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isOpen, onClose, onCar
             </Link>
 
             <Link 
-              href="/#products-section"
+              href="/products"
               onClick={onClose}
               className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
             >
@@ -122,7 +122,7 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isOpen, onClose, onCar
             </Link>
 
             <Link 
-              href="/#about-section"
+              href="/about"
               onClick={onClose}
               className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
             >
@@ -133,7 +133,7 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isOpen, onClose, onCar
             </Link>
 
             <Link 
-              href="/#contact-section"
+              href="/contact"
               onClick={onClose}
               className="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors group"
             >

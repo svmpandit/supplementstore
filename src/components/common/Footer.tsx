@@ -29,13 +29,13 @@ export const Footer: React.FC = () => {
           <h3 className="text-white font-extrabold text-base tracking-wider uppercase">Useful Links</h3>
           <ul className="space-y-2 text-sm text-gray-400">
             <li>
-              <Link href="/#products-section" className="hover:text-brand-red transition-colors">Browse Products</Link>
+              <Link href="/products" className="hover:text-brand-red transition-colors">Browse Products</Link>
             </li>
             <li>
-              <Link href="/#about-section" className="hover:text-brand-red transition-colors">Our Brand Story</Link>
+              <Link href="/about" className="hover:text-brand-red transition-colors">Our Brand Story</Link>
             </li>
             <li>
-              <Link href="/#contact-section" className="hover:text-brand-red transition-colors">Get Support / Contact Us</Link>
+              <Link href="/contact" className="hover:text-brand-red transition-colors">Get Support / Contact Us</Link>
             </li>
             <li>
               <Link href="/orders" className="hover:text-brand-red transition-colors">Order Tracking</Link>

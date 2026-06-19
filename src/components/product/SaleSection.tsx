@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import { ShoppingCart, Flame, Clock } from "lucide-react";
+import Link from "next/link";
 
 interface SaleSectionProps {
   products: Product[];
@@ -105,7 +106,7 @@ export const SaleSection: React.FC<SaleSectionProps> = ({ products, onCartToggle
                   </div>
                 )}
 
-                <div>
+                <Link href={`/products/${prod.id}`} className="block cursor-pointer">
                   {/* Product Image Frame */}
                   <div className="relative h-40 sm:h-48 w-full bg-red-50/10 rounded-xl overflow-hidden flex items-center justify-center p-2 mb-3">
                     <img 
@@ -123,7 +124,7 @@ export const SaleSection: React.FC<SaleSectionProps> = ({ products, onCartToggle
                       {prod.name}
                     </h3>
                   </div>
-                </div>
+                </Link>
 
                 {/* Price and Action */}
                 <div className="mt-3 pt-3 border-t border-gray-50 flex flex-col gap-2">
