@@ -23,12 +23,12 @@ export const CategoryBar: React.FC<CategoryBarProps> = ({
 
   // Categories with their custom styles to mimic the screenshot
   const categories: { id: CategoryTab; label: string; bgClass: string; textClass: string; icon?: React.ReactNode }[] = [
-    { id: "All", label: "All Products", bgClass: "bg-white border-gray-200", textClass: "text-gray-800" },
-    { id: "Protein", label: "Protein Powder", bgClass: "bg-white border-purple-100", textClass: "text-purple-700 font-extrabold text-xl tracking-tight" },
-    { id: "Oats", label: "Healthy Oats", bgClass: "bg-white border-green-100", textClass: "text-green-800 font-serif font-bold text-xl tracking-tighter" },
-    { id: "Creatine", label: "Creatine", bgClass: "bg-white border-blue-100", textClass: "text-blue-700 font-black text-xl" },
-    { id: "BCAA", label: "BCAA & EAAs", bgClass: "bg-white border-yellow-100", textClass: "text-yellow-800 font-bold text-xl" },
-    { id: "Vitamins", label: "Multivitamins", bgClass: "bg-white border-red-100", textClass: "text-red-700 font-bold text-lg" },
+    { id: "All", label: "All Products", bgClass: "bg-white border-gray-200", textClass: "text-gray-700 font-bold text-xs sm:text-sm" },
+    { id: "Protein", label: "Protein Powder", bgClass: "bg-white border-purple-100", textClass: "text-purple-700 font-bold text-xs sm:text-sm" },
+    { id: "Oats", label: "Healthy Oats", bgClass: "bg-white border-green-100", textClass: "text-green-800 font-bold text-xs sm:text-sm" },
+    { id: "Creatine", label: "Creatine", bgClass: "bg-white border-blue-100", textClass: "text-blue-700 font-bold text-xs sm:text-sm" },
+    { id: "BCAA", label: "BCAA & EAAs", bgClass: "bg-white border-yellow-100", textClass: "text-yellow-800 font-bold text-xs sm:text-sm" },
+    { id: "Vitamins", label: "Multivitamins", bgClass: "bg-white border-red-100", textClass: "text-red-700 font-bold text-xs sm:text-sm" },
   ];
 
   const handleScroll = () => {
@@ -56,14 +56,14 @@ export const CategoryBar: React.FC<CategoryBarProps> = ({
             <button
               key={cat.id}
               onClick={() => onCategoryChange(cat.id)}
-              className={`flex-shrink-0 snap-start h-[72px] px-6 rounded-2xl flex items-center justify-center border-2 transition-all duration-300 shadow-sm
+              className={`flex-shrink-0 snap-start h-11 px-4 rounded-xl flex items-center justify-center border transition-all duration-200 shadow-sm
                 ${activeCategory === cat.id 
-                  ? 'ring-2 ring-brand-red scale-105 border-brand-red shadow-md z-10 bg-white' 
-                  : `${cat.bgClass} hover:shadow-md hover:-translate-y-1`
+                  ? 'ring-2 ring-brand-red border-brand-red shadow-md z-10 bg-white scale-102' 
+                  : `${cat.bgClass} hover:shadow-md hover:-translate-y-0.5`
                 }`}
             >
               {/* Try to emulate the text styling of Zepto, Summer Store, Super Mall, Fresh */}
-              <span className={`whitespace-nowrap ${activeCategory === cat.id ? 'text-brand-red font-black' : cat.textClass}`}>
+              <span className={`whitespace-nowrap ${activeCategory === cat.id ? 'text-brand-red font-extrabold text-xs sm:text-sm' : cat.textClass}`}>
                 {cat.label}
               </span>
             </button>

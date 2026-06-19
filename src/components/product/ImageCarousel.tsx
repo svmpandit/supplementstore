@@ -145,14 +145,13 @@ export const ImageCarousel: React.FC = () => {
     >
       {/* Slides Container */}
       <div 
-        className="flex h-full transition-transform duration-500 ease-out"
-        style={{ transform: `translateX(-${current * 100}%)`, width: `${length * 100}%` }}
+        className="flex h-full transition-transform duration-500 ease-out w-full"
+        style={{ transform: `translateX(-${current * 100}%)` }}
       >
         {DEFAULT_SLIDES.map((slide) => (
           <div 
             key={slide.id}
             className="relative h-full w-full flex-shrink-0"
-            style={{ width: `${100 / length}%` }}
           >
             {/* Background Image with Dark Overlay */}
             <div className="absolute inset-0 bg-black/55 z-10" />
