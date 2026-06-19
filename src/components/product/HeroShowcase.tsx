@@ -87,13 +87,13 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ product, onCartToggl
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-3">
-            <span className="text-3xl sm:text-4xl font-black text-gray-850">
-              ₹{product.price.toFixed(2)}
+          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-3 w-full sm:w-auto">
+            <span className="text-3xl sm:text-4xl font-black text-gray-900 leading-none">
+              ₹{product.price.toFixed(0)}
             </span>
             <button 
               onClick={handleBuyNow}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#e50014] hover:bg-[#c40010] text-white font-black text-lg rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 bg-brand-red hover:bg-brand-red-dark text-white font-black text-base sm:text-lg rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
             >
               <ShoppingCart className="h-5 w-5" />
               Buy Now

@@ -52,8 +52,8 @@ export const SidebarMenu: React.FC<SidebarMenuProps> = ({ isOpen, onClose, onCar
             <div className="flex items-center gap-2.5">
               <LogoSVG className="h-9 w-9 text-brand-red" />
               <div className="flex flex-col">
-                <span className="text-sm font-extrabold text-brand-red leading-none">Shree</span>
-                <span className="text-xs font-bold text-gray-700 leading-none">Supplement Zone</span>
+                <span className="text-sm font-extrabold text-brand-red leading-none">Supplement</span>
+                <span className="text-xs font-bold text-gray-700 leading-none">Zone</span>
               </div>
             </div>
             <button 

@@ -25,10 +25,10 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, onCartToggle }) =>
           </div>
           <div className="flex flex-col">
             <span className="text-base sm:text-lg font-extrabold tracking-tight text-brand-red leading-none">
-              Shree
+              Supplement
             </span>
             <span className="text-sm sm:text-base font-black tracking-tight text-gray-800 leading-none">
-              Supplement Zone
+              Zone
             </span>
           </div>
         </Link>

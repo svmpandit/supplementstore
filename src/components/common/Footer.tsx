@@ -15,8 +15,8 @@ export const Footer: React.FC = () => {
               <LogoSVG className="h-12 w-12" />
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-extrabold tracking-tight text-brand-red leading-none">Shree</span>
-              <span className="text-sm font-black tracking-tight text-white leading-none">Supplement Zone</span>
+              <span className="text-base font-extrabold tracking-tight text-brand-red leading-none">Supplement</span>
+              <span className="text-sm font-black tracking-tight text-white leading-none">Zone</span>
             </div>
           </div>
           <p className="text-sm text-gray-400 max-w-sm leading-relaxed mt-2">
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="mx-auto max-w-7xl border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p>© 2026 Shree Supplement Zone. All rights reserved.</p>
+        <p>© 2026 Supplement Zone. All rights reserved.</p>
         <div className="flex gap-4">
           <Link href="/admin/login" className="hover:text-brand-red">Admin Portal</Link>
           <span>|</span>

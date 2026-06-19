@@ -45,10 +45,10 @@ export const ContactSection: React.FC = () => {
               <Mail className="h-5 w-5 text-brand-red shrink-0" />
               <span className="text-sm font-extrabold text-gray-700">Email:</span>
               <a 
-                href="mailto:support@shreesupplementzone.store" 
+                href="mailto:contact@supplementzone.in" 
                 className="text-sm font-black text-brand-red hover:underline"
               >
-                support@shreesupplementzone.store
+                contact@supplementzone.in
               </a>
             </div>
 

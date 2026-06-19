@@ -132,24 +132,25 @@ export const ProductList: React.FC<ProductListProps> = ({ products, onCartToggle
                   </div>
 
                   {/* Price and Action */}
-                  <div className="mt-3 pt-3 flex items-end justify-between">
-                    <div className="flex flex-col">
-                      {prod.salePrice && (
-                        <span className="text-[10px] sm:text-xs text-gray-400 line-through leading-none mb-1">
-                          ₹{prod.salePrice.toFixed(0)}
-                        </span>
-                      )}
+                  <div className="mt-3 pt-3 border-t border-gray-50 flex flex-col gap-2">
+                    <div className="flex items-baseline gap-2">
                       <span className="text-base sm:text-lg font-black text-gray-900 leading-none">
                         ₹{prod.price.toFixed(0)}
                       </span>
+                      {prod.salePrice && (
+                        <span className="text-[10px] sm:text-xs text-gray-400 line-through leading-none">
+                          ₹{prod.salePrice.toFixed(0)}
+                        </span>
+                      )}
                     </div>
                     
                     <button
                       onClick={(e) => handleBuyNow(e, prod)}
-                      className="h-8 w-8 sm:h-9 sm:w-9 rounded-full bg-brand-red/10 text-brand-red hover:bg-brand-red hover:text-white flex items-center justify-center transition-all shadow-sm active:scale-95"
+                      className="w-full py-2.5 bg-brand-red text-white hover:bg-brand-red-dark text-xs sm:text-sm font-black rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm active:scale-[0.98] cursor-pointer"
                       aria-label="Add to cart"
                     >
-                      <ShoppingCart className="h-4 w-4" />
+                      <ShoppingCart className="h-3.5 w-3.5" />
+                      <span>Add to Cart</span>
                     </button>
                   </div>
                 </div>

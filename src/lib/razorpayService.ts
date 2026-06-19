@@ -60,7 +60,7 @@ export async function openRazorpayCheckout(options: {
       contact: options.phone,
     },
     theme: {
-      color: "#e50014", // Signature Shree Supplement Zone Red
+      color: "#e50014", // Signature Supplement Zone Red
     },
     modal: {
       ondismiss: function () {

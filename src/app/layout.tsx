@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shree Supplement Zone | Premium Sports Nutrition & Authentic Supplements",
+  title: "Supplement Zone | Premium Sports Nutrition & Authentic Supplements",
   description: "Authentic fitness supplements store in Nashik, Maharashtra. Quality whey proteins, gainers, BCAAs, multivitamins, and accessories with nationwide delivery.",
 };
 

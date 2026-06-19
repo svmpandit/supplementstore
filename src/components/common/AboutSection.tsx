@@ -18,7 +18,7 @@ export const AboutSection: React.FC = () => {
             </h2>
             
             <p className="text-sm sm:text-base text-gray-500 font-medium leading-relaxed">
-              For nearly two decades, Shree Supplement Zone has been Nashik's premier destination for authentic, high-performance sports nutrition. We understand that achieving your fitness milestones requires more than just sweat; it requires pure, authentic fuel.
+              For nearly two decades, Supplement Zone has been Nashik's premier destination for authentic, high-performance sports nutrition. We understand that achieving your fitness milestones requires more than just sweat; it requires pure, authentic fuel.
             </p>
 
             <p className="text-sm sm:text-base text-gray-500 font-medium leading-relaxed">
@@ -62,7 +62,7 @@ export const AboutSection: React.FC = () => {
           {/* Interactive stats / graphics column */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl max-w-sm w-full space-y-6">
-              <h3 className="font-black text-gray-800 text-lg border-b border-gray-50 pb-3">Shree Supplement Zone</h3>
+              <h3 className="font-black text-gray-800 text-lg border-b border-gray-50 pb-3">Supplement Zone</h3>
               
               <div className="flex justify-between items-center">
                 <span className="text-gray-400 text-sm font-bold">Years in Business</span>

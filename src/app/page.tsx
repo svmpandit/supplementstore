@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import { Header } from "@/components/common/Header";
 import { SidebarMenu } from "@/components/common/SidebarMenu";
 import { CartDrawer } from "@/components/common/CartDrawer";
-import { HeroShowcase } from "@/components/product/HeroShowcase";
+import { ImageCarousel } from "@/components/product/ImageCarousel";
+import { SaleSection } from "@/components/product/SaleSection";
 import { ProductList } from "@/components/product/ProductList";
 import { AboutSection } from "@/components/common/AboutSection";
 import { ContactSection } from "@/components/common/ContactSection";
@@ -17,7 +18,6 @@ export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
-  const [featuredProduct, setFeaturedProduct] = useState<Product | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Load products
@@ -25,9 +25,6 @@ export default function Home() {
     async function loadData() {
       const allProds = await getAllProducts();
       setProducts(allProds);
-      // Find Muscle Mass Gainer as featured, otherwise default to first
-      const featured = allProds.find(p => p.id === "gainer-01") || allProds[0] || null;
-      setFeaturedProduct(featured);
     }
     loadData();
   }, []);
@@ -69,13 +66,14 @@ export default function Home() {
       />
 
       <main className="flex-grow">
-        {/* Hero Product Showroom */}
-        {featuredProduct && (
-          <HeroShowcase 
-            product={featuredProduct} 
-            onCartToggle={() => setIsCartOpen(true)} 
-          />
-        )}
+        {/* Image Carousel */}
+        <ImageCarousel />
+
+        {/* Hot Flash Sale Section */}
+        <SaleSection 
+          products={products}
+          onCartToggle={() => setIsCartOpen(true)}
+        />
 
         {/* Product Catalog Grid */}
         <ProductList 
