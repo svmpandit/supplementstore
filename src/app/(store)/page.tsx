@@ -10,7 +10,7 @@ import { getAllProducts } from "@/lib/productService";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, Dumbbell, Zap, GlassWater, Wheat, Pill } from "lucide-react";
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -27,11 +27,11 @@ export default function Home() {
 
   // Defined categories for the homepage category pills
   const categoriesList = [
-    { name: "Protein", label: "Whey Proteins", count: "2 items", bg: "bg-purple-50 hover:bg-purple-100 border-purple-100 text-purple-700", icon: "💪" },
-    { name: "Creatine", label: "Creatine", count: "1 item", bg: "bg-blue-50 hover:bg-blue-100 border-blue-100 text-blue-700", icon: "⚡" },
-    { name: "BCAA", label: "BCAAs & Amino", count: "1 item", bg: "bg-yellow-50 hover:bg-yellow-100 border-yellow-100 text-yellow-800", icon: "🍹" },
-    { name: "Oats", label: "Healthy Oats", count: "1 item", bg: "bg-green-50 hover:bg-green-100 border-green-100 text-green-800", icon: "🥣" },
-    { name: "Vitamins", label: "Multivitamins", count: "1 item", bg: "bg-red-50 hover:bg-red-100 border-red-100 text-red-700", icon: "💊" },
+    { name: "Protein", label: "Whey Proteins", count: "2 items", bg: "bg-purple-50 hover:bg-purple-100 border-purple-100 text-purple-700", icon: Dumbbell },
+    { name: "Creatine", label: "Creatine", count: "1 item", bg: "bg-blue-50 hover:bg-blue-100 border-blue-100 text-blue-700", icon: Zap },
+    { name: "BCAA", label: "BCAAs & Amino", count: "1 item", bg: "bg-yellow-50 hover:bg-yellow-100 border-yellow-100 text-yellow-800", icon: GlassWater },
+    { name: "Oats", label: "Healthy Oats", count: "1 item", bg: "bg-green-50 hover:bg-green-100 border-green-100 text-green-800", icon: Wheat },
+    { name: "Vitamins", label: "Multivitamins", count: "1 item", bg: "bg-red-50 hover:bg-red-100 border-red-100 text-red-700", icon: Pill },
   ];
 
   return (
@@ -60,17 +60,22 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-            {categoriesList.map((cat) => (
-              <Link 
-                key={cat.name}
-                href={`/products?category=${cat.name}`}
-                className={`p-6 rounded-3xl border text-center flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1 ${cat.bg}`}
-              >
-                <span className="text-4xl mb-3">{cat.icon}</span>
-                <span className="font-extrabold text-sm block mb-0.5">{cat.label}</span>
-                <span className="text-[10px] font-bold opacity-60 uppercase tracking-wider">{cat.count}</span>
-              </Link>
-            ))}
+            {categoriesList.map((cat) => {
+              const IconComponent = cat.icon;
+              return (
+                <Link 
+                  key={cat.name}
+                  href={`/products?category=${cat.name}`}
+                  className={`p-6 rounded-3xl border text-center flex flex-col items-center justify-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group ${cat.bg}`}
+                >
+                  <div className="p-3.5 rounded-2xl bg-white/90 backdrop-blur-sm mb-3.5 shadow-sm border border-black/5 group-hover:scale-110 transition-all duration-300">
+                    <IconComponent className="h-8 w-8 stroke-[1.75]" />
+                  </div>
+                  <span className="font-extrabold text-sm block mb-0.5">{cat.label}</span>
+                  <span className="text-[10px] font-bold opacity-60 uppercase tracking-wider">{cat.count}</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

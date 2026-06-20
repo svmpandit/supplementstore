@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { Search } from "lucide-react";
+import { Search, LayoutGrid, Dumbbell, Wheat, Zap, GlassWater, Pill } from "lucide-react";
 
 export type CategoryTab = "All" | "Protein" | "Oats" | "Creatine" | "BCAA" | "Vitamins" | "Energy" | "Accessories";
 
@@ -22,13 +22,13 @@ export const CategoryBar: React.FC<CategoryBarProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Categories with their custom styles to mimic the screenshot
-  const categories: { id: CategoryTab; label: string; bgClass: string; textClass: string; icon?: React.ReactNode }[] = [
-    { id: "All", label: "All Products", bgClass: "bg-white border-gray-200", textClass: "text-gray-700 font-bold text-xs sm:text-sm" },
-    { id: "Protein", label: "Protein Powder", bgClass: "bg-white border-purple-100", textClass: "text-purple-700 font-bold text-xs sm:text-sm" },
-    { id: "Oats", label: "Healthy Oats", bgClass: "bg-white border-green-100", textClass: "text-green-800 font-bold text-xs sm:text-sm" },
-    { id: "Creatine", label: "Creatine", bgClass: "bg-white border-blue-100", textClass: "text-blue-700 font-bold text-xs sm:text-sm" },
-    { id: "BCAA", label: "BCAA & EAAs", bgClass: "bg-white border-yellow-100", textClass: "text-yellow-800 font-bold text-xs sm:text-sm" },
-    { id: "Vitamins", label: "Multivitamins", bgClass: "bg-white border-red-100", textClass: "text-red-700 font-bold text-xs sm:text-sm" },
+  const categories: { id: CategoryTab; label: string; bgClass: string; textClass: string; icon: React.ComponentType<any> }[] = [
+    { id: "All", label: "All Products", bgClass: "bg-white border-gray-200", textClass: "text-gray-700 font-bold text-xs sm:text-sm", icon: LayoutGrid },
+    { id: "Protein", label: "Protein Powder", bgClass: "bg-white border-purple-100", textClass: "text-purple-700 font-bold text-xs sm:text-sm", icon: Dumbbell },
+    { id: "Oats", label: "Healthy Oats", bgClass: "bg-white border-green-100", textClass: "text-green-800 font-bold text-xs sm:text-sm", icon: Wheat },
+    { id: "Creatine", label: "Creatine", bgClass: "bg-white border-blue-100", textClass: "text-blue-700 font-bold text-xs sm:text-sm", icon: Zap },
+    { id: "BCAA", label: "BCAA & EAAs", bgClass: "bg-white border-yellow-100", textClass: "text-yellow-800 font-bold text-xs sm:text-sm", icon: GlassWater },
+    { id: "Vitamins", label: "Multivitamins", bgClass: "bg-white border-red-100", textClass: "text-red-700 font-bold text-xs sm:text-sm", icon: Pill },
   ];
 
   const handleScroll = () => {
@@ -52,22 +52,27 @@ export const CategoryBar: React.FC<CategoryBarProps> = ({
           className="flex overflow-x-auto gap-3 px-4 pb-4 pt-2 scrollbar-hide snap-x"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => onCategoryChange(cat.id)}
-              className={`flex-shrink-0 snap-start h-11 px-4 rounded-xl flex items-center justify-center border transition-all duration-200 shadow-sm
-                ${activeCategory === cat.id 
-                  ? 'ring-2 ring-brand-red border-brand-red shadow-md z-10 bg-white scale-102' 
-                  : `${cat.bgClass} hover:shadow-md hover:-translate-y-0.5`
-                }`}
-            >
-              {/* Try to emulate the text styling of Zepto, Summer Store, Super Mall, Fresh */}
-              <span className={`whitespace-nowrap ${activeCategory === cat.id ? 'text-brand-red font-extrabold text-xs sm:text-sm' : cat.textClass}`}>
-                {cat.label}
-              </span>
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const IconComponent = cat.icon;
+            const isTabActive = activeCategory === cat.id;
+            const colorClass = cat.textClass.split(" ").find(c => c.startsWith("text-")) || "text-gray-700";
+            return (
+              <button
+                key={cat.id}
+                onClick={() => onCategoryChange(cat.id)}
+                className={`flex-shrink-0 snap-start h-11 px-4 rounded-xl flex items-center justify-center gap-2 border transition-all duration-200 shadow-sm
+                  ${isTabActive 
+                    ? 'ring-2 ring-brand-red border-brand-red shadow-md z-10 bg-white scale-102' 
+                    : `${cat.bgClass} hover:shadow-md hover:-translate-y-0.5`
+                  }`}
+              >
+                <IconComponent className={`h-4 w-4 stroke-[2] ${isTabActive ? 'text-brand-red' : colorClass}`} />
+                <span className={`whitespace-nowrap font-bold text-xs sm:text-sm ${isTabActive ? 'text-brand-red font-extrabold' : cat.textClass}`}>
+                  {cat.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
