@@ -1,7 +1,7 @@
 export interface Address {
   type: "home" | "work";
   street: string;
-  city: string; // e.g. "Nashik"
+  city: string; // e.g. City name
   state: string; // e.g. "Maharashtra"
   pincode: string; // e.g. "422001"
   landmark?: string;

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
 
+import { siteConfig } from "@/config/site";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -14,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Supplement Zone | Premium Sports Nutrition & Authentic Supplements",
-  description: "Authentic fitness supplements store in Nashik, Maharashtra. Quality whey proteins, gainers, BCAAs, multivitamins, and accessories with nationwide delivery.",
+  title: `${siteConfig.name} | Premium Sports Nutrition & Authentic Supplements`,
+  description: `Authentic fitness supplements store in ${siteConfig.city}, ${siteConfig.stateAddress.split(" -")[0]}. Quality whey proteins, gainers, BCAAs, multivitamins, and accessories with nationwide delivery.`,
 };
 
 export default function RootLayout({

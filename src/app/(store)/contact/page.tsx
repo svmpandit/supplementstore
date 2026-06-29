@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Mail, MessageCircle, Phone, MapPin, Send, HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
 import { ContactSection } from "@/components/common/ContactSection";
+import { siteConfig } from "@/config/site";
 
 interface FaqItem {
   question: string;
@@ -14,12 +15,12 @@ export default function ContactPage() {
 
   const faqs: FaqItem[] = [
     {
-      question: "Are all supplements sold by Supplement Zone 100% genuine?",
+      question: `Are all supplements sold by ${siteConfig.name} 100% genuine?`,
       answer: "Yes, absolutely. We source all our products directly from authorized brand importers. Every tub contains the official importer sticker with a scratch verification code. We guarantee 100% authenticity or your money back."
     },
     {
       question: "Do you deliver across India, and how long does it take?",
-      answer: "Yes! We ship across India. Local deliveries in Nashik are processed within 24 hours. Delivery to other cities in Maharashtra takes 2-3 business days, and nationwide shipping takes 4-7 business days."
+      answer: `Yes! We ship across India. Local deliveries in ${siteConfig.city} are processed within 24 hours. Delivery to other cities in Maharashtra takes 2-3 business days, and nationwide shipping takes 4-7 business days.`
     },
     {
       question: "Can I pay using Cash on Delivery (COD)?",
@@ -50,7 +51,7 @@ export default function ContactPage() {
             Get Support & Contact Us
           </h1>
           <p className="text-gray-400 text-sm sm:text-base font-medium max-w-xl mx-auto leading-relaxed">
-            Have questions about supplement verification, orders, or fitness suggestions? Reach out to Nashik's experts.
+            Have questions about supplement verification, orders, or fitness suggestions? Reach out to {siteConfig.city}'s experts.
           </p>
         </div>
       </section>
@@ -75,8 +76,8 @@ export default function ContactPage() {
                 <MapPin className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-extrabold text-sm text-gray-800">Our Retail Store</h4>
-                  <p className="text-xs text-gray-550 mt-0.5">Ramwadi, Nashik</p>
-                  <p className="text-xs text-gray-450">Maharashtra, India - 422001</p>
+                  <p className="text-xs text-gray-550 mt-0.5">{siteConfig.fullAddress}</p>
+                  <p className="text-xs text-gray-450">{siteConfig.stateAddress}</p>
                 </div>
               </div>
 
@@ -84,7 +85,7 @@ export default function ContactPage() {
                 <Phone className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-extrabold text-sm text-gray-800">WhatsApp / Call Support</h4>
-                  <p className="text-xs text-brand-red font-black mt-0.5">+91 7249611374, +91 9529680665</p>
+                  <p className="text-xs text-brand-red font-black mt-0.5">{siteConfig.phones.join(", ")}</p>
                   <p className="text-[10px] text-gray-400">Available: 10:00 AM - 9:00 PM</p>
                 </div>
               </div>
@@ -94,10 +95,10 @@ export default function ContactPage() {
                 <div>
                   <h4 className="font-extrabold text-sm text-gray-800">Email Address</h4>
                   <a 
-                    href="mailto:contact@supplementzone.in" 
+                    href={`mailto:${siteConfig.emails[0]}`} 
                     className="text-xs text-brand-red font-black hover:underline"
                   >
-                    contact@supplementzone.in
+                    {siteConfig.emails[0]}
                   </a>
                   <p className="text-[10px] text-gray-400">Average response: Under 4 hours</p>
                 </div>
@@ -108,12 +109,12 @@ export default function ContactPage() {
           {/* Interactive Google Map Embed */}
           <div className="bg-white p-4 rounded-3xl border border-gray-150 shadow-sm overflow-hidden h-72 relative">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3749.1916960010996!2d73.7801833!3d20.0003507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bddeb28ec9a41ad%3A0xe5a1b3be0558e7fd!2sRamwadi%2C%20Nashik%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1718790000000!5m2!1sen!2sin" 
+              src={siteConfig.googleMapsEmbedUrl} 
               className="w-full h-full border-none rounded-2xl"
               allowFullScreen={false} 
               loading="lazy" 
               referrerPolicy="no-referrer-when-downgrade"
-              title="Supplement Zone Location Map"
+              title={`${siteConfig.name} Location Map`}
             />
           </div>
 

@@ -11,6 +11,7 @@ import { User } from "@/types/user";
 import { LogoSVG } from "@/components/common/Logo";
 import { LogOut, ArrowLeft, Plus, Edit2, Trash2, ShieldCheck, ClipboardList, Package, Save, X, Calendar, AlertCircle } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export default function AdminDashboard() {
   const [user, setUser] = useState<User | null>(null);
@@ -162,7 +163,7 @@ export default function AdminDashboard() {
         <div className="flex items-center gap-3">
           <LogoSVG className="h-10 w-10 text-brand-red" />
           <div>
-            <h1 className="text-lg font-black tracking-tight leading-none text-white">Supplement Zone</h1>
+            <h1 className="text-lg font-black tracking-tight leading-none text-white">{siteConfig.name}</h1>
             <span className="text-[10px] font-black text-brand-red uppercase tracking-wider">Store Administration</span>
           </div>
         </div>

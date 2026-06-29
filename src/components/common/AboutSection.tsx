@@ -1,7 +1,10 @@
 import React from "react";
 import { ShieldAlert, Award, Truck } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export const AboutSection: React.FC = () => {
+  const yearsInBusiness = new Date().getFullYear() - parseInt(siteConfig.inceptionYear);
+
   return (
     <section id="about-section" className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50 border-t border-b border-gray-100">
       <div className="mx-auto max-w-7xl">
@@ -10,7 +13,7 @@ export const AboutSection: React.FC = () => {
           {/* Text content column */}
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-brand-peach border border-brand-peach-dark text-brand-red text-xs font-black">
-              Established 2008
+              Established {siteConfig.inceptionYear}
             </div>
             
             <h2 className="text-3xl sm:text-4xl font-black text-gray-800 leading-tight">
@@ -18,7 +21,7 @@ export const AboutSection: React.FC = () => {
             </h2>
             
             <p className="text-sm sm:text-base text-gray-500 font-medium leading-relaxed">
-              For nearly two decades, Supplement Zone has been Nashik's premier destination for authentic, high-performance sports nutrition. We understand that achieving your fitness milestones requires more than just sweat; it requires pure, authentic fuel.
+              For nearly two decades, {siteConfig.name} has been {siteConfig.city}'s premier destination for authentic, high-performance sports nutrition. We understand that achieving your fitness milestones requires more than just sweat; it requires pure, authentic fuel.
             </p>
 
             <p className="text-sm sm:text-base text-gray-500 font-medium leading-relaxed">
@@ -53,7 +56,7 @@ export const AboutSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-extrabold text-sm text-gray-800">Fast Delivery</h4>
-                  <p className="text-[10px] text-gray-400">Nashik & nationwide India</p>
+                  <p className="text-[10px] text-gray-400">{siteConfig.city} & nationwide India</p>
                 </div>
               </div>
             </div>
@@ -62,11 +65,11 @@ export const AboutSection: React.FC = () => {
           {/* Interactive stats / graphics column */}
           <div className="lg:col-span-5 flex justify-center">
             <div className="bg-white p-8 rounded-3xl border border-gray-100 shadow-xl max-w-sm w-full space-y-6">
-              <h3 className="font-black text-gray-800 text-lg border-b border-gray-50 pb-3">Supplement Zone</h3>
+              <h3 className="font-black text-gray-800 text-lg border-b border-gray-50 pb-3">{siteConfig.name}</h3>
               
               <div className="flex justify-between items-center">
                 <span className="text-gray-400 text-sm font-bold">Years in Business</span>
-                <span className="text-3xl font-black text-brand-red">18+ Years</span>
+                <span className="text-3xl font-black text-brand-red">{yearsInBusiness}+ Years</span>
               </div>
 
               <div className="flex justify-between items-center">

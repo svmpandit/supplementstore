@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 interface Slide {
   id: number;
@@ -14,13 +15,13 @@ interface Slide {
   buttonLink: string;
 }
 
-const DEFAULT_SLIDES: Slide[] = [
+const DEFAULT_SLIDES = (): Slide[] => [
   {
     id: 1,
     image: "/carousel-1.jpg",
     title: "AUTHENTIC HEALTH SUPPLEMENTS",
     highlight: "100% Genuine",
-    subtitle: "Nashik's premier destination for verified fitness nutrition & imports.",
+    subtitle: `${siteConfig.city}'s premier destination for verified fitness nutrition & imports.`,
     buttonText: "Browse Supplements",
     buttonLink: "/#products-section"
   },
@@ -68,7 +69,8 @@ export const ImageCarousel: React.FC = () => {
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const autoplayRef = useRef<NodeJS.Timeout | null>(null);
 
-  const length = DEFAULT_SLIDES.length;
+  const slides = DEFAULT_SLIDES();
+  const length = slides.length;
 
   const startAutoplay = () => {
     stopAutoplay();
@@ -148,7 +150,7 @@ export const ImageCarousel: React.FC = () => {
         className="flex h-full transition-transform duration-500 ease-out w-full"
         style={{ transform: `translateX(-${current * 100}%)` }}
       >
-        {DEFAULT_SLIDES.map((slide) => (
+        {slides.map((slide) => (
           <div 
             key={slide.id}
             className="relative h-full w-full flex-shrink-0"
@@ -217,7 +219,7 @@ export const ImageCarousel: React.FC = () => {
 
       {/* Dot Indicators */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex gap-2.5">
-        {DEFAULT_SLIDES.map((_, idx) => (
+        {slides.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setSlide(idx)}

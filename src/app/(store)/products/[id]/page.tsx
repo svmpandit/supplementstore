@@ -20,10 +20,13 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { siteConfig } from "@/config/site";
+
 // Helper to manage reviews per product in LocalStorage
 const getProductReviews = (productId: string): ProductReview[] => {
   if (typeof window === "undefined") return [];
-  const local = localStorage.getItem(`supplement_zone_reviews_${productId}`);
+  const storageKey = `${siteConfig.shortName.toLowerCase().replace(/\s+/g, "_")}_reviews_${productId}`;
+  const local = localStorage.getItem(storageKey);
   if (local) return JSON.parse(local);
 
   // Seed default reviews for demo/production feel
@@ -34,7 +37,7 @@ const getProductReviews = (productId: string): ProductReview[] => {
       user_name: "Rahul Sharma",
       product_id: productId,
       rating: 5,
-      comment: "Absolutely genuine product. Verified the import seal on the package. Delivery to Nashik was completed within 24 hours. Highly recommended!",
+      comment: `Absolutely genuine product. Verified the import seal on the package. Delivery to ${siteConfig.city} was completed within 24 hours. Highly recommended!`,
       created_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
     },
     {
@@ -47,7 +50,7 @@ const getProductReviews = (productId: string): ProductReview[] => {
       created_at: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
     }
   ];
-  localStorage.setItem(`supplement_zone_reviews_${productId}`, JSON.stringify(defaultReviews));
+  localStorage.setItem(storageKey, JSON.stringify(defaultReviews));
   return defaultReviews;
 };
 
@@ -55,7 +58,8 @@ const saveProductReview = (productId: string, review: ProductReview) => {
   if (typeof window === "undefined") return;
   const current = getProductReviews(productId);
   const updated = [review, ...current];
-  localStorage.setItem(`supplement_zone_reviews_${productId}`, JSON.stringify(updated));
+  const storageKey = `${siteConfig.shortName.toLowerCase().replace(/\s+/g, "_")}_reviews_${productId}`;
+  localStorage.setItem(storageKey, JSON.stringify(updated));
 };
 
 export default function ProductDetailPage({

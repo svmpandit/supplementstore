@@ -2,10 +2,11 @@ import { isFirebaseConfigured, auth, firestore } from "./firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { User, Address } from "@/types/user";
+import { siteConfig } from "@/config/site";
 
 // Local storage session key
-const SESSION_KEY = "supplement_zone_user_session";
-const USERS_LIST_KEY = "supplement_zone_users_list";
+const SESSION_KEY = `${siteConfig.shortName.toLowerCase().replace(/\s+/g, "_")}_user_session`;
+const USERS_LIST_KEY = `${siteConfig.shortName.toLowerCase().replace(/\s+/g, "_")}_users_list`;
 
 const getLocalUsers = (): User[] => {
   if (typeof window === "undefined") return [];
@@ -88,9 +89,9 @@ export async function loginUser(email: string, password: string): Promise<User> 
           {
             type: "home",
             street: "Flat 402, Rohini Apartment, Gangapur Road",
-            city: "Nashik",
+            city: siteConfig.city,
             state: "Maharashtra",
-            pincode: "422013",
+            pincode: siteConfig.stateAddress.split("- ")[1] || "422001",
             landmark: "Near Saraswat Bank"
           }
         ],
@@ -102,7 +103,8 @@ export async function loginUser(email: string, password: string): Promise<User> 
     const user = allUsers.find(u => u.email === email);
     
     if (!user) {
-      throw new Error("User not found. Try john@example.com or admin@supplementzone.in");
+      const defaultAdminEmail = `admin@${siteConfig.emails[0].split("@")[1]}`;
+      throw new Error(`User not found. Try john@example.com or ${defaultAdminEmail}`);
     }
     
     // In demo mode we don't check password complexity, but let's check it's length

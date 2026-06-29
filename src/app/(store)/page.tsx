@@ -27,11 +27,11 @@ export default function Home() {
 
   // Defined categories for the homepage category pills
   const categoriesList = [
-    { name: "Protein", label: "Whey Proteins", count: "2 items", bg: "bg-purple-50 hover:bg-purple-100 border-purple-100 text-purple-700", icon: Dumbbell },
-    { name: "Creatine", label: "Creatine", count: "1 item", bg: "bg-blue-50 hover:bg-blue-100 border-blue-100 text-blue-700", icon: Zap },
-    { name: "BCAA", label: "BCAAs & Amino", count: "1 item", bg: "bg-yellow-50 hover:bg-yellow-100 border-yellow-100 text-yellow-800", icon: GlassWater },
-    { name: "Oats", label: "Healthy Oats", count: "1 item", bg: "bg-green-50 hover:bg-green-100 border-green-100 text-green-800", icon: Wheat },
-    { name: "Vitamins", label: "Multivitamins", count: "1 item", bg: "bg-red-50 hover:bg-red-100 border-red-100 text-red-700", icon: Pill },
+    { name: "Protein", label: "Whey Proteins", bg: "bg-purple-50 hover:bg-purple-100 border-purple-100 text-purple-700", icon: Dumbbell },
+    { name: "Creatine", label: "Creatine", bg: "bg-blue-50 hover:bg-blue-100 border-blue-100 text-blue-700", icon: Zap },
+    { name: "BCAA", label: "BCAAs & Amino", bg: "bg-yellow-50 hover:bg-yellow-100 border-yellow-100 text-yellow-800", icon: GlassWater },
+    { name: "Oats", label: "Healthy Oats", bg: "bg-green-50 hover:bg-green-100 border-green-100 text-green-800", icon: Wheat },
+    { name: "Vitamins", label: "Multivitamins", bg: "bg-red-50 hover:bg-red-100 border-red-100 text-red-700", icon: Pill },
   ];
 
   return (
@@ -62,6 +62,8 @@ export default function Home() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
             {categoriesList.map((cat) => {
               const IconComponent = cat.icon;
+              const count = products.filter((p) => p.category === cat.name).length;
+              const countText = `${count} item${count !== 1 ? "s" : ""}`;
               return (
                 <Link 
                   key={cat.name}
@@ -72,7 +74,7 @@ export default function Home() {
                     <IconComponent className="h-8 w-8 stroke-[1.75]" />
                   </div>
                   <span className="font-extrabold text-sm block mb-0.5">{cat.label}</span>
-                  <span className="text-[10px] font-bold opacity-60 uppercase tracking-wider">{cat.count}</span>
+                  <span className="text-[10px] font-bold opacity-60 uppercase tracking-wider">{countText}</span>
                 </Link>
               );
             })}

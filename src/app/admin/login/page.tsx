@@ -6,9 +6,11 @@ import { loginUser } from "@/lib/userService";
 import { LogoSVG } from "@/components/common/Logo";
 import { ArrowLeft, Lock, Mail, AlertCircle } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export default function AdminLogin() {
-  const [email, setEmail] = useState("admin@supplementzone.in");
+  const defaultAdminEmail = `admin@${siteConfig.emails[0].split("@")[1]}`;
+  const [email, setEmail] = useState(defaultAdminEmail);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -52,7 +54,7 @@ export default function AdminLogin() {
           Admin Portal
         </h2>
         <p className="mt-1.5 text-xs font-bold text-gray-400">
-          Secure backend authentication for Supplement Zone shop managers
+          Secure backend authentication for {siteConfig.name} shop managers
         </p>
       </div>
 

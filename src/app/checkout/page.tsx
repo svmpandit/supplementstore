@@ -10,6 +10,7 @@ import { User, Address } from "@/types/user";
 import { LogoSVG } from "@/components/common/Logo";
 import { ArrowLeft, CreditCard, Truck, CheckCircle, ShoppingBag, MapPin, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export default function Checkout() {
   const { cartItems, cartTotal, clearCart } = useCart();
@@ -18,9 +19,9 @@ export default function Checkout() {
 
   // Form states
   const [street, setStreet] = useState("");
-  const [city, setCity] = useState("Nashik");
+  const [city, setCity] = useState(siteConfig.city);
   const [state, setState] = useState("Maharashtra");
-  const [pincode, setPincode] = useState("422001");
+  const [pincode, setPincode] = useState(siteConfig.stateAddress.split("- ")[1] || "422001");
   const [landmark, setLandmark] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "razorpay">("cod");
 
@@ -161,7 +162,7 @@ export default function Checkout() {
           </Link>
           <div className="flex items-center gap-2">
             <LogoSVG className="h-8 w-8 text-brand-red" />
-            <span className="font-black text-sm text-gray-800">Supplement Zone</span>
+            <span className="font-black text-sm text-gray-800">{siteConfig.name}</span>
           </div>
         </div>
 
@@ -226,7 +227,7 @@ export default function Checkout() {
                         required
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="Nashik"
+                        placeholder={siteConfig.city}
                         className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red bg-gray-50 text-sm font-medium transition-all"
                       />
                     </div>
@@ -392,7 +393,7 @@ export default function Checkout() {
                   <ShieldCheck className="h-5 w-5 text-green-600 shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-extrabold text-xs text-gray-800">100% Secure Checkout</h5>
-                    <p className="text-[9px] text-gray-400 leading-normal mt-0.5">Your personal data is encrypted and completely safe. Products are shipped directly from Nashik warehouses.</p>
+                    <p className="text-[9px] text-gray-400 leading-normal mt-0.5">Your personal data is encrypted and completely safe. Products are shipped directly from {siteConfig.city} warehouses.</p>
                   </div>
                 </div>
               </div>

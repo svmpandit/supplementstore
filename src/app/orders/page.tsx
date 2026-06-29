@@ -9,6 +9,7 @@ import { User } from "@/types/user";
 import { LogoSVG } from "@/components/common/Logo";
 import { ArrowLeft, Clock, ShoppingBag, Eye, ShieldAlert, BadgeCheck } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export default function Orders() {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -57,7 +58,7 @@ export default function Orders() {
           </Link>
           <div className="flex items-center gap-2">
             <LogoSVG className="h-8 w-8 text-brand-red" />
-            <span className="font-black text-sm text-gray-800">Supplement Zone</span>
+            <span className="font-black text-sm text-gray-800">{siteConfig.name}</span>
           </div>
         </div>
 

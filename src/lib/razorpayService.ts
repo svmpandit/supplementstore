@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site";
+
 export interface RazorpayResponse {
   razorpay_payment_id: string;
   razorpay_order_id?: string;
@@ -48,11 +50,11 @@ function openMockRazorpayCheckout(options: {
     <!-- Header -->
     <div class="bg-[#1c2434] text-white p-6 relative">
       <div class="flex items-center gap-3">
-        <div class="h-10 w-10 bg-[#e50014] rounded-xl flex items-center justify-center font-black text-lg text-white shadow-md">
-          SZ
+        <div class="h-10 w-10 bg-[${siteConfig.razorpay.color}] rounded-xl flex items-center justify-center font-black text-lg text-white shadow-md">
+          ${siteConfig.shortName.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase()}
         </div>
         <div>
-          <h3 class="font-extrabold text-base tracking-tight">Supplement Zone</h3>
+          <h3 class="font-extrabold text-base tracking-tight">${siteConfig.name}</h3>
           <p class="text-xs text-gray-400 font-medium">Razorpay Secure Sandbox</p>
         </div>
       </div>
@@ -192,7 +194,7 @@ export async function openRazorpayCheckout(options: {
     key: key,
     amount: options.amount * 100, // Razorpay takes amount in paise
     currency: "INR",
-    name: "Supplement Zone",
+    name: siteConfig.name,
     description: "Order Payment",
     image: "/logo.png",
     handler: function (response: any) {
@@ -208,7 +210,7 @@ export async function openRazorpayCheckout(options: {
       contact: options.phone,
     },
     theme: {
-      color: "#e50014", // Signature Supplement Zone Red
+      color: siteConfig.razorpay.color, // Signature Brand Red
     },
     modal: {
       ondismiss: function () {

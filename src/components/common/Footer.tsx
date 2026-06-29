@@ -2,6 +2,7 @@ import React from "react";
 import { LogoSVG } from "./Logo";
 import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export const Footer: React.FC = () => {
   return (
@@ -15,12 +16,12 @@ export const Footer: React.FC = () => {
               <LogoSVG className="h-12 w-12" />
             </div>
             <div className="flex flex-col">
-              <span className="text-base font-extrabold tracking-tight text-brand-red leading-none">Supplement</span>
-              <span className="text-sm font-black tracking-tight text-white leading-none">Zone</span>
+              <span className="text-base font-extrabold tracking-tight text-brand-red leading-none">{siteConfig.brandWord1}</span>
+              <span className="text-sm font-black tracking-tight text-white leading-none">{siteConfig.brandWord2}</span>
             </div>
           </div>
           <p className="text-sm text-gray-400 max-w-sm leading-relaxed mt-2">
-            Premium Sports Nutrition & Authentic Health Supplements distributor. Bringing quality fitness products that support your strength and wellness goals since 2008.
+            Premium Sports Nutrition & Authentic Health Supplements distributor. Bringing quality fitness products that support your strength and wellness goals since {siteConfig.inceptionYear}.
           </p>
         </div>
 
@@ -50,8 +51,8 @@ export const Footer: React.FC = () => {
             <div className="flex items-start gap-3">
               <MapPin className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-gray-200">Ramwadi, Nashik</p>
-                <p className="text-xs">Maharashtra, India - 422001</p>
+                <p className="font-bold text-gray-200">{siteConfig.fullAddress}</p>
+                <p className="text-xs">{siteConfig.stateAddress}</p>
               </div>
             </div>
 
@@ -59,7 +60,7 @@ export const Footer: React.FC = () => {
               <Phone className="h-5 w-5 text-brand-red shrink-0" />
               <div>
                 <p className="font-bold text-gray-200">WhatsApp / Call</p>
-                <p className="text-xs">+91 7249611374, +91 9529680665</p>
+                <p className="text-xs">{siteConfig.phones.join(", ")}</p>
               </div>
             </div>
 
@@ -67,12 +68,12 @@ export const Footer: React.FC = () => {
               <Mail className="h-5 w-5 text-brand-red shrink-0" />
               <div>
                 <p className="font-bold text-gray-200">Support Email</p>
-                <p className="text-xs">contact@supplementzone.in</p>
+                <p className="text-xs">{siteConfig.emails[0]}</p>
               </div>
             </div>
 
             <a 
-              href="https://maps.app.goo.gl/1n4Mk1f98ezG8Rdx8" 
+              href={siteConfig.googleMapsLink} 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs text-brand-red hover:underline mt-1 font-bold"
@@ -86,7 +87,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="mx-auto max-w-7xl border-t border-gray-800 mt-10 pt-6 text-center text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p>© 2026 Supplement Zone. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
         <div className="flex gap-4">
           <Link href="/admin/login" className="hover:text-brand-red">Admin Portal</Link>
           <span>|</span>
