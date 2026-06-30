@@ -5,6 +5,7 @@ import { ShoppingBag, Menu } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { LogoSVG } from "./Logo";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 interface HeaderProps {
   onMenuToggle: () => void;
@@ -25,10 +26,10 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, onCartToggle }) =>
           </div>
           <div className="flex flex-col">
             <span className="text-base sm:text-lg font-extrabold tracking-tight text-brand-red leading-none">
-              Supplement
+              {siteConfig.brandWord1}
             </span>
             <span className="text-sm sm:text-base font-black tracking-tight text-gray-800 leading-none">
-              Zone
+              {siteConfig.brandWord2}
             </span>
           </div>
         </Link>

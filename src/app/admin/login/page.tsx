@@ -78,7 +78,7 @@ export default function AdminLogin() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@supplementzone.in"
+                  placeholder={`admin@${siteConfig.emails[0].split("@")[1]}`}
                   className="w-full pl-10 pr-4 py-3 border border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red bg-gray-850 text-sm font-medium transition-all text-white"
                 />
               </div>

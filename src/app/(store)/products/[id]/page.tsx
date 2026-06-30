@@ -34,7 +34,7 @@ const getProductReviews = (productId: string): ProductReview[] => {
     {
       id: `rev-${productId}-1`,
       user_id: "user-01",
-      user_name: "Rahul Sharma",
+      user_name: "Demo Customer 1",
       product_id: productId,
       rating: 5,
       comment: `Absolutely genuine product. Verified the import seal on the package. Delivery to ${siteConfig.city} was completed within 24 hours. Highly recommended!`,
@@ -43,7 +43,7 @@ const getProductReviews = (productId: string): ProductReview[] => {
     {
       id: `rev-${productId}-2`,
       user_id: "user-02",
-      user_name: "Sneha Patel",
+      user_name: "Demo Customer 2",
       product_id: productId,
       rating: 4,
       comment: "Mixability is superb and flavor tastes premium. No bloating issues. Very fast delivery and excellent customer support on WhatsApp.",

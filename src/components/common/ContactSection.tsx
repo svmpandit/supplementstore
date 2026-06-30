@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 export const ContactSection: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -45,10 +46,10 @@ export const ContactSection: React.FC = () => {
               <Mail className="h-5 w-5 text-brand-red shrink-0" />
               <span className="text-sm font-extrabold text-gray-700">Email:</span>
               <a 
-                href="mailto:contact@supplementzone.in" 
+                href={`mailto:${siteConfig.emails[0]}`} 
                 className="text-sm font-black text-brand-red hover:underline"
               >
-                contact@supplementzone.in
+                {siteConfig.emails[0]}
               </a>
             </div>
 
@@ -56,7 +57,7 @@ export const ContactSection: React.FC = () => {
               <MessageCircle className="h-5 w-5 text-brand-red shrink-0 mt-0.5" />
               <span className="text-sm font-extrabold text-gray-700">WhatsApp:</span>
               <span className="text-sm font-black text-brand-red">
-                +91 7249611374, +91 9529680665
+                {siteConfig.phones.join(", ")}
               </span>
             </div>
           </div>

@@ -74,9 +74,9 @@ export async function loginUser(email: string, password: string): Promise<User> 
     const defaultUsers: User[] = [
       {
         id: "admin-default",
-        email: "admin@supplementzone.in",
+        email: `admin@${siteConfig.emails[0].split("@")[1]}`,
         name: "Store Administrator",
-        phone: "9175405599",
+        phone: siteConfig.phones[0].replace(/\s+/g, ""),
         addresses: [],
         role: "admin"
       },
@@ -88,11 +88,11 @@ export async function loginUser(email: string, password: string): Promise<User> 
         addresses: [
           {
             type: "home",
-            street: "Flat 402, Rohini Apartment, Gangapur Road",
+            street: "Flat 402, Demo Apartment, Demo Road",
             city: siteConfig.city,
-            state: "Maharashtra",
-            pincode: siteConfig.stateAddress.split("- ")[1] || "422001",
-            landmark: "Near Saraswat Bank"
+            state: "Demo State",
+            pincode: "400000",
+            landmark: "Near Demo Bank"
           }
         ],
         role: "customer"

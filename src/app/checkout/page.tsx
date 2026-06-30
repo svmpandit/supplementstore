@@ -20,8 +20,8 @@ export default function Checkout() {
   // Form states
   const [street, setStreet] = useState("");
   const [city, setCity] = useState(siteConfig.city);
-  const [state, setState] = useState("Maharashtra");
-  const [pincode, setPincode] = useState(siteConfig.stateAddress.split("- ")[1] || "422001");
+  const [state, setState] = useState("Demo State");
+  const [pincode, setPincode] = useState("400000");
   const [landmark, setLandmark] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"cod" | "razorpay">("cod");
 
@@ -241,7 +241,7 @@ export default function Checkout() {
                         required
                         value={state}
                         onChange={(e) => setState(e.target.value)}
-                        placeholder="Maharashtra"
+                        placeholder="Demo State"
                         className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red bg-gray-50 text-sm font-medium transition-all"
                       />
                     </div>
@@ -255,7 +255,7 @@ export default function Checkout() {
                         required
                         value={pincode}
                         onChange={(e) => setPincode(e.target.value)}
-                        placeholder="422001"
+                        placeholder="400000"
                         className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-red/20 focus:border-brand-red bg-gray-50 text-sm font-medium transition-all"
                       />
                     </div>

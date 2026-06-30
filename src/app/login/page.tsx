@@ -6,6 +6,7 @@ import { loginUser } from "@/lib/userService";
 import { LogoSVG } from "@/components/common/Logo";
 import { ArrowLeft, Lock, Mail, AlertCircle } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -141,7 +142,7 @@ export default function Login() {
               </button>
               <button
                 type="button"
-                onClick={() => fillDemoCreds("admin@supplementzone.in")}
+                onClick={() => fillDemoCreds(`admin@${siteConfig.emails[0].split("@")[1]}`)}
                 className="py-2.5 px-3 bg-gray-50 border border-gray-100 rounded-xl text-gray-700 text-xs font-black hover:bg-gray-150 transition-colors"
               >
                 Admin Demo
