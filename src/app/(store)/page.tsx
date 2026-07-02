@@ -10,7 +10,14 @@ import { getAllProducts } from "@/lib/productService";
 import { Product } from "@/types/product";
 import { useCart } from "@/context/CartContext";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Dumbbell, Zap, GlassWater, Wheat, Pill } from "lucide-react";
+import { ArrowRight, LayoutGrid } from "lucide-react";
+import { 
+  ProteinTubIcon, 
+  CreatineTubIcon, 
+  BcaaShakerIcon, 
+  OatsBowlIcon, 
+  VitaminBottleIcon 
+} from "@/components/common/CustomIcons";
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -27,11 +34,11 @@ export default function Home() {
 
   // Defined categories for the homepage category pills
   const categoriesList = [
-    { name: "Protein", label: "Whey Proteins", bg: "bg-purple-50 hover:bg-purple-100 border-purple-100 text-purple-700", icon: Dumbbell },
-    { name: "Creatine", label: "Creatine", bg: "bg-blue-50 hover:bg-blue-100 border-blue-100 text-blue-700", icon: Zap },
-    { name: "BCAA", label: "BCAAs & Amino", bg: "bg-yellow-50 hover:bg-yellow-100 border-yellow-100 text-yellow-800", icon: GlassWater },
-    { name: "Oats", label: "Healthy Oats", bg: "bg-green-50 hover:bg-green-100 border-green-100 text-green-800", icon: Wheat },
-    { name: "Vitamins", label: "Multivitamins", bg: "bg-red-50 hover:bg-red-100 border-red-100 text-red-700", icon: Pill },
+    { name: "Protein", label: "Whey Proteins", bg: "bg-purple-50 hover:bg-purple-100 border-purple-100 text-purple-700", icon: ProteinTubIcon },
+    { name: "Creatine", label: "Creatine", bg: "bg-blue-50 hover:bg-blue-100 border-blue-100 text-blue-700", icon: CreatineTubIcon },
+    { name: "BCAA", label: "BCAAs & Amino", bg: "bg-yellow-50 hover:bg-yellow-100 border-yellow-100 text-yellow-800", icon: BcaaShakerIcon },
+    { name: "Oats", label: "Healthy Oats", bg: "bg-green-50 hover:bg-green-100 border-green-100 text-green-800", icon: OatsBowlIcon },
+    { name: "Vitamins", label: "Multivitamins", bg: "bg-red-50 hover:bg-red-100 border-red-100 text-red-700", icon: VitaminBottleIcon },
   ];
 
   return (
@@ -45,7 +52,7 @@ export default function Home() {
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl sm:text-3xl font-black text-gray-800 tracking-tight flex items-center gap-2">
-                <Sparkles className="h-6 w-6 text-brand-red animate-pulse" />
+                <LayoutGrid className="h-6 w-6 text-brand-red animate-pulse" />
                 Shop by Category
               </h2>
               <p className="text-gray-500 text-sm font-medium mt-1">Select a category to browse our premium products</p>

@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { Search, LayoutGrid, Dumbbell, Wheat, Zap, GlassWater, Pill } from "lucide-react";
+import { Search, LayoutGrid } from "lucide-react";
+import { 
+  ProteinTubIcon, 
+  CreatineTubIcon, 
+  BcaaShakerIcon, 
+  OatsBowlIcon, 
+  VitaminBottleIcon 
+} from "@/components/common/CustomIcons";
 
 export type CategoryTab = "All" | "Protein" | "Oats" | "Creatine" | "BCAA" | "Vitamins" | "Energy" | "Accessories";
 
@@ -24,11 +31,11 @@ export const CategoryBar: React.FC<CategoryBarProps> = ({
   // Categories with their custom styles to mimic the screenshot
   const categories: { id: CategoryTab; label: string; bgClass: string; textClass: string; icon: React.ComponentType<any> }[] = [
     { id: "All", label: "All Products", bgClass: "bg-white border-gray-200", textClass: "text-gray-700 font-bold text-xs sm:text-sm", icon: LayoutGrid },
-    { id: "Protein", label: "Protein Powder", bgClass: "bg-white border-purple-100", textClass: "text-purple-700 font-bold text-xs sm:text-sm", icon: Dumbbell },
-    { id: "Oats", label: "Healthy Oats", bgClass: "bg-white border-green-100", textClass: "text-green-800 font-bold text-xs sm:text-sm", icon: Wheat },
-    { id: "Creatine", label: "Creatine", bgClass: "bg-white border-blue-100", textClass: "text-blue-700 font-bold text-xs sm:text-sm", icon: Zap },
-    { id: "BCAA", label: "BCAA & EAAs", bgClass: "bg-white border-yellow-100", textClass: "text-yellow-800 font-bold text-xs sm:text-sm", icon: GlassWater },
-    { id: "Vitamins", label: "Multivitamins", bgClass: "bg-white border-red-100", textClass: "text-red-700 font-bold text-xs sm:text-sm", icon: Pill },
+    { id: "Protein", label: "Protein Powder", bgClass: "bg-white border-purple-100", textClass: "text-purple-700 font-bold text-xs sm:text-sm", icon: ProteinTubIcon },
+    { id: "Oats", label: "Healthy Oats", bgClass: "bg-white border-green-100", textClass: "text-green-800 font-bold text-xs sm:text-sm", icon: OatsBowlIcon },
+    { id: "Creatine", label: "Creatine", bgClass: "bg-white border-blue-100", textClass: "text-blue-700 font-bold text-xs sm:text-sm", icon: CreatineTubIcon },
+    { id: "BCAA", label: "BCAA & EAAs", bgClass: "bg-white border-yellow-100", textClass: "text-yellow-800 font-bold text-xs sm:text-sm", icon: BcaaShakerIcon },
+    { id: "Vitamins", label: "Multivitamins", bgClass: "bg-white border-red-100", textClass: "text-red-700 font-bold text-xs sm:text-sm", icon: VitaminBottleIcon },
   ];
 
   const handleScroll = () => {

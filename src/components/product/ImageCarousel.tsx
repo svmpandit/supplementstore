@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, BadgeCheck, Flame, Award, Wheat, Globe } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
@@ -14,6 +14,26 @@ interface Slide {
   buttonText: string;
   buttonLink: string;
 }
+
+const getHighlightIcon = (highlight: string) => {
+  const text = highlight.toLowerCase();
+  if (text.includes("genuine")) {
+    return <BadgeCheck className="h-3.5 w-3.5 fill-white/20 text-white" />;
+  }
+  if (text.includes("selling") || text.includes("hot")) {
+    return <Flame className="h-3.5 w-3.5 fill-amber-400 stroke-amber-400" />;
+  }
+  if (text.includes("protein")) {
+    return <Award className="h-3.5 w-3.5 fill-amber-400 stroke-amber-400" />;
+  }
+  if (text.includes("breakfast") || text.includes("healthy")) {
+    return <Wheat className="h-3.5 w-3.5 text-white" />;
+  }
+  if (text.includes("import")) {
+    return <Globe className="h-3.5 w-3.5 text-white" />;
+  }
+  return <BadgeCheck className="h-3.5 w-3.5 text-white" />;
+};
 
 const DEFAULT_SLIDES = (): Slide[] => [
   {
@@ -169,7 +189,7 @@ export const ImageCarousel: React.FC = () => {
                 
                 {/* Highlight Tag */}
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red text-white text-[10px] sm:text-xs font-black uppercase tracking-widest shadow-md">
-                  <Sparkles className="h-3.5 w-3.5 fill-amber-400 stroke-amber-400" />
+                  {getHighlightIcon(slide.highlight)}
                   {slide.highlight}
                 </div>
 
